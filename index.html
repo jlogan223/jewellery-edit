@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Jewellery Edit — Pinterest Jewellery Curator</title>
+<meta name="description" content="The Jewellery Edit curates fine jewellery and sterling silver content on Pinterest for a UK audience who knows exactly what they want."/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#c9a84c;--gold-pale:#f5ecd7;--onyx:#0d0d0d;--charcoal:#1a1a1a;--smoke:#2a2a2a;--text:#f0ece4;--muted:rgba(240,236,228,0.45)}
+body{background:var(--onyx);color:var(--text);font-family:'Raleway',sans-serif;font-size:16px;line-height:1.6}
+
+/* TOP BAR */
+.topbar{background:var(--charcoal);border-bottom:1px solid rgba(201,168,76,0.2);padding:18px 60px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Cinzel',serif;font-size:17px;letter-spacing:3px;text-transform:uppercase;color:var(--text)}
+.brand span{color:var(--gold)}
+.topbar-right{display:flex;align-items:center;gap:32px}
+.topbar-right a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.topbar-right a:hover{color:var(--gold)}
+.topbar-tag{border:1px solid rgba(201,168,76,0.4);color:var(--gold);padding:6px 16px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase}
+
+/* HERO */
+.hero{min-height:88vh;background:linear-gradient(135deg,var(--onyx) 0%,#111008 60%,#1a1500 100%);display:flex;align-items:center;padding:80px 60px;position:relative;overflow:hidden}
+.hero-ornament{position:absolute;right:80px;top:50%;transform:translateY(-50%);width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,168,76,0.08);pointer-events:none}
+.hero-ornament::before{content:'';position:absolute;inset:30px;border-radius:50%;border:1px solid rgba(201,168,76,0.06)}
+.hero-ornament::after{content:'';position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(201,168,76,0.04)}
+.hero-glow{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 70%)}
+.hero-inner{max-width:640px;position:relative;z-index:1}
+.hero-sup{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-sup::before,.hero-sup::after{content:'';display:block;width:24px;height:1px;background:rgba(201,168,76,0.5)}
+.hero-h1{font-family:'Cinzel',serif;font-size:clamp(42px,5.5vw,72px);line-height:1.08;font-weight:400;color:var(--text);margin-bottom:24px;letter-spacing:1px}
+.hero-h1 em{font-style:italic;font-family:'Cinzel',serif;color:var(--gold)}
+.hero-p{font-size:17px;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:44px;max-width:500px}
+.hero-divider{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.hero-divider-line{flex:1;max-width:60px;height:1px;background:rgba(201,168,76,0.3)}
+.hero-divider-gem{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.hero-stats{display:flex;gap:44px}
+.hs-val{font-family:'Cinzel',serif;font-size:28px;color:var(--gold);line-height:1}
+.hs-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+/* BOARDS */
+.boards-section{background:var(--charcoal);padding:80px 60px}
+.boards-inner{max-width:1040px;margin:0 auto}
+.section-sup{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section-sup::before{content:'';display:block;width:20px;height:1px;background:rgba(201,168,76,0.5)}
+.section-h2{font-family:'Cinzel',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:var(--text);margin-bottom:12px;letter-spacing:0.5px}
+.section-p{font-size:15px;color:var(--muted);line-height:1.8;font-weight:300;max-width:580px;margin-bottom:48px}
+.boards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:rgba(201,168,76,0.1)}
+.board-card{background:var(--charcoal);padding:32px 26px;position:relative}
+.board-card::after{content:'';position:absolute;bottom:0;left:26px;right:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent)}
+.board-icon{font-size:22px;margin-bottom:14px}
+.board-title{font-family:'Cinzel',serif;font-size:15px;font-weight:400;color:var(--text);margin-bottom:8px;letter-spacing:0.5px}
+.board-text{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* ABOUT */
+.about{padding:80px 60px;background:var(--onyx)}
+.about-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.about-h2{font-family:'Cinzel',serif;font-size:34px;font-weight:400;color:var(--text);margin-bottom:20px;line-height:1.15;letter-spacing:0.5px}
+.about-p{font-size:15px;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:14px}
+.about-panel{border:1px solid rgba(201,168,76,0.2);padding:36px;background:rgba(201,168,76,0.02)}
+.panel-head{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(201,168,76,0.15)}
+.panel-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;gap:16px}
+.panel-row:last-child{border-bottom:none}
+.panel-key{color:var(--muted);font-weight:300}
+.panel-val{color:var(--text);font-weight:500;text-align:right}
+
+/* DISCLOSURE */
+.disclosure{background:var(--smoke);padding:40px 60px;border-top:1px solid rgba(201,168,76,0.1)}
+.disclosure-inner{max-width:1040px;margin:0 auto}
+.disclosure h3{font-family:'Cinzel',serif;font-size:16px;font-weight:400;color:var(--text);margin-bottom:10px;letter-spacing:0.5px}
+.disclosure p{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;max-width:720px}
+
+/* FOOTER */
+footer{background:var(--onyx);border-top:1px solid rgba(201,168,76,0.1);padding:24px 60px}
+.footer-inner{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer p{font-size:11px;letter-spacing:0.5px;color:rgba(240,236,228,0.2)}
+footer a{color:rgba(240,236,228,0.2);text-decoration:none}
+
+@media(max-width:740px){
+  .topbar,.hero,.boards-section,.about,.disclosure,footer{padding-left:24px;padding-right:24px}
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .hero-ornament,.hero-glow{display:none}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">The Jewellery <span>Edit</span></div>
+  <div class="topbar-right">
+    <a href="#about">About</a>
+    <a href="#boards">Collections</a>
+    <span class="topbar-tag">Pinterest Publisher</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-sup">Pinterest Content Publisher</div>
+    <h1 class="hero-h1">Jewellery worth <em>wearing every day</em></h1>
+    <p class="hero-p">The Jewellery Edit is a Pinterest channel curating fine jewellery — sterling silver, gold vermeil and gemstone pieces — for a UK audience who understands the difference between what's trending and what they'll still love in ten years.</p>
+    <div class="hero-divider"><div class="hero-divider-line"></div><div class="hero-divider-gem">Fine Jewellery · Sterling Silver · Gold</div><div class="hero-divider-line"></div></div>
+    <div class="hero-stats">
+      <div><div class="hs-val">8</div><div class="hs-lbl">Pins per day</div></div>
+      <div><div class="hs-val">UK</div><div class="hs-lbl">Audience</div></div>
+      <div><div class="hs-val">AWIN</div><div class="hs-lbl">Affiliate network</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="boards-section" id="boards">
+  <div class="boards-inner">
+    <div class="section-sup">Pinterest Boards</div>
+    <h2 class="section-h2">Five collections for the discerning buyer</h2>
+    <p class="section-p">Every pin features a piece from an approved AWIN jewellery merchant, links directly to the product page, and carries full #ad disclosure. Pieces are curated for visual clarity, brand credibility, and genuine wearability.</p>
+    <div class="boards-grid">
+      <div class="board-card"><div class="board-icon">💍</div><div class="board-title">Everyday Sterling</div><div class="board-text">The silver pieces you reach for without thinking — rings, hoops and delicate chains that become part of who you are.</div></div>
+      <div class="board-card"><div class="board-icon">✨</div><div class="board-title">Gold Worth Having</div><div class="board-text">Solid gold and gold vermeil that holds its finish — investment pieces with staying power and genuine craft.</div></div>
+      <div class="board-card"><div class="board-icon">💎</div><div class="board-title">Gemstone Pieces</div><div class="board-text">Birthstones, sapphires and the semi-precious stones that give jewellery its story and its colour.</div></div>
+      <div class="board-card"><div class="board-icon">🎁</div><div class="board-title">Gift-Worthy Fine Jewellery</div><div class="board-text">Beautifully boxed jewellery that arrives as a proper gift — for birthdays, anniversaries and the occasions worth marking.</div></div>
+      <div class="board-card"><div class="board-icon">🔗</div><div class="board-title">Layering & Stacking</div><div class="board-text">Pieces designed to work together — rings, chains and earrings for building a jewellery wardrobe with intention.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <h2 class="about-h2">A fine jewellery publisher on Pinterest</h2>
+      <p class="about-p">The Jewellery Edit is a Pinterest Business account publishing daily fine jewellery content to a UK audience. The channel focuses on sterling silver, gold and gemstone pieces from established UK jewellery brands — curated for visual impact and genuine quality.</p>
+      <p class="about-p">Pinterest is one of the most powerful discovery channels for jewellery purchases. Users save pieces to wishlists, return to them for gifting decisions, and convert with high intent. Our channel reaches that audience at the planning and inspiration stage of their purchase.</p>
+      <p class="about-p">All pins link directly to product pages through AWIN affiliate merchant programmes. Every post carries full #ad disclosure in compliance with ASA guidelines. Operated by a UK Ltd company.</p>
+    </div>
+    <div class="about-panel">
+      <div class="panel-head">Publisher Details</div>
+      <div class="panel-row"><span class="panel-key">Channel</span><span class="panel-val">The Jewellery Edit</span></div>
+      <div class="panel-row"><span class="panel-key">Platform</span><span class="panel-val">Pinterest Business</span></div>
+      <div class="panel-row"><span class="panel-key">Affiliate network</span><span class="panel-val">AWIN</span></div>
+      <div class="panel-row"><span class="panel-key">Daily output</span><span class="panel-val">8 product pins</span></div>
+      <div class="panel-row"><span class="panel-key">Audience</span><span class="panel-val">UK, fine jewellery buyers</span></div>
+      <div class="panel-row"><span class="panel-key">Content</span><span class="panel-val">Sterling silver, gold, gemstones</span></div>
+      <div class="panel-row"><span class="panel-key">Disclosure</span><span class="panel-val">#ad on all posts, ASA compliant</span></div>
+      <div class="panel-row"><span class="panel-key">Operated by</span><span class="panel-val">UK Ltd Company</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="disclosure">
+  <div class="disclosure-inner">
+    <h3>Affiliate Disclosure</h3>
+    <p>The Jewellery Edit participates in affiliate marketing programmes through the AWIN affiliate network. We earn a small commission when readers purchase products through links featured in our Pinterest content, at no additional cost to them. All posts are clearly marked with #ad and #affiliate in compliance with ASA guidelines. We only feature jewellery from approved AWIN merchant partners.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 The Jewellery Edit — UK Ltd Company · AWIN Affiliate Publisher</p>
+    <p><a href="https://jlogan223.github.io/affiliatestudio-app/privacy.html">Privacy Policy</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
